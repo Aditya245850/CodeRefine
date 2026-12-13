@@ -24,5 +24,11 @@ def benchmark_analysis() -> None:
     pass
 
 
+@mcp.tool
+def refine_code() -> None:
+    """TODO: Refine code based on analysis results."""
+    pass
+
+
 if __name__ == "__main__":
     mcp.run()
