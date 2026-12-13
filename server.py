@@ -1,9 +1,9 @@
-"""CodePolish MCP server."""
+"""CodeRefine MCP server."""
 
 from fastmcp import FastMCP
 
 
-mcp = FastMCP("CodePolish")
+mcp = FastMCP("CodeRefine")
 
 
 @mcp.tool
