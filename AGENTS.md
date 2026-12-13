@@ -2,24 +2,24 @@
 
 ## Project Structure & Module Organization
 
-This repository is at the proposal stage. `README.md` describes CodePolish, an agentic framework for vulnerability detection and performance optimization; there is no application code, test suite, or asset directory yet. Keep new Python code in a dedicated package directory, such as `codepolish/`, and place corresponding tests in `tests/`. Add benchmarks and sample inputs in clearly named directories only when they are needed, and document their purpose in the README.
+`server.py` is the FastMCP entry point. It registers `vulnerability_analysis`, `optimization_analysis`, and `benchmark_analysis`; all three are TODO stubs. `.codex/agents/` contains placeholder agent files (`vulnerability.toml`, `optimziation.toml`, and `benchmark.toml`). The spelling `optimziation.toml` is the current filename. `.agents/skills/` has matching `vulnerability/`, `optimization/`, and `benchmark/` directories, each with an empty `SKILL.md`. Keep future analysis logic separate from tool registration, and add tests under `tests/` when behavior is implemented.
 
 ## Build, Test, and Development Commands
 
-No build, install, run, lint, or test command is configured yet. When adding the first implementation, include a `pyproject.toml` with dependencies and tool settings, then document exact setup and execution commands in `README.md`. For example, if pytest is adopted, make `python -m pytest` work from the repository root. Do not present a command as supported until its configuration is committed.
+There is no dependency manifest, build script, or configured test command. With FastMCP installed in your Python environment, run `python server.py` from the repository root to start the MCP server over stdio. `python -m py_compile server.py` checks syntax without starting the server. Document any dependency installation or test commands when their configuration is added.
 
 ## Coding Style & Naming Conventions
 
-The `.gitignore` is Python-oriented, but no formatter or linter is configured. For new Python files, use four-space indentation, `snake_case` for modules and functions, and `PascalCase` for classes. Keep analysis rules and benchmark logic in separate modules so their behavior can be tested independently. If you introduce Ruff or another style tool, commit its configuration and document the invocation.
+Use four-space indentation and `snake_case` for Python functions and modules. Keep tool names aligned with the three functions in `server.py`. Add concise tool docstrings because FastMCP exposes them as tool descriptions. No formatter or linter is configured; commit its configuration before requiring it in reviews.
 
 ## Testing Guidelines
 
-There are no tests or coverage thresholds yet. Add tests alongside each new feature under `tests/`, naming files `test_<module>.py` and test functions `test_<behavior>`. Include representative safe and vulnerable inputs for detection rules. For performance changes, record a reproducible benchmark command and baseline results; avoid claims based on a single unrecorded run.
+There are no tests or coverage thresholds yet. When implementing a tool, add `tests/test_<module>.py` with `test_<behavior>` cases. Use synthetic safe and vulnerable inputs for security rules. Record benchmark commands, inputs, and baseline results for performance claims.
 
 ## Commit & Pull Request Guidelines
 
-The Git history contains only `Initial commit`, so there is no established message convention. Use short, imperative subjects that describe the change, such as `Add SQL injection rule`. Pull requests should explain the behavior changed, link a relevant issue when one exists, and include test or benchmark evidence. Update the README when setup or user-facing commands change.
+History is short and has no strict message convention. Use concise, imperative subjects such as `Add vulnerability tool tests`. Pull requests should describe the behavior changed, link a relevant issue when one exists, and include test or benchmark evidence. Update `README.md` when setup or user-facing commands change.
 
 ## Security & Configuration
 
-Do not commit credentials or local environment files. `.env`, virtual environments, caches, and coverage output are already ignored. Use synthetic or sanitized samples in tests and benchmarks.
+Do not commit credentials or local environment files. `.env`, virtual environments, caches, and coverage output are ignored. Use synthetic or sanitized samples in tests and benchmarks.
