@@ -2,7 +2,13 @@
 
 ## Project Structure & Module Organization
 
-`server.py` is the FastMCP entry point. It registers `vulnerability_analysis`, `optimization_analysis`, and `benchmark_analysis`; all three are TODO stubs. `.codex/agents/` contains placeholder agent files (`vulnerability.toml`, `optimziation.toml`, and `benchmark.toml`). The spelling `optimziation.toml` is the current filename. `.agents/skills/` has matching `vulnerability/`, `optimization/`, and `benchmark/` directories, each with an empty `SKILL.md`. Keep future analysis logic separate from tool registration, and add tests under `tests/` when behavior is implemented.
+`server.py` is the FastMCP entry point. It registers `refine_code`, `vulnerability_analysis`, `optimization_analysis`, and `benchmark_analysis`; all four are TODO stubs. `.codex/agents/` contains placeholder agent files (`vulnerability.toml`, `optimziation.toml`, and `benchmark.toml`). The spelling `optimziation.toml` is the current filename. `.agents/skills/` has matching `vulnerability/`, `optimization/`, and `benchmark/` directories, each with an empty `SKILL.md`. Keep future analysis logic separate from tool registration, and add tests under `tests/` when behavior is implemented.
+
+## Main Agent Workflow
+
+The main agent receives a file path from the `refine_code` MCP tool and passes that path to the vulnerability and optimization agents. The vulnerability agent returns proposed changes with each potential vulnerability and its seriousness. The optimization agent returns proposed changes with each potential optimization and its bang for buck.
+
+The main agent passes the file path and both agents' outputs to the benchmark agent. The benchmark agent applies and measures each candidate change, then returns the change with its resulting security level and measured performance gain. The main agent sends these results through `refine_code` to the system that invoked CodeRefine.
 
 ## Build, Test, and Development Commands
 
