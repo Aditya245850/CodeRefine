@@ -1,15 +1,19 @@
 """CodeRefine MCP server."""
 
+from typing import Any
+
 from fastmcp import FastMCP
+
+from mcptool_definitions.vulnerability import scan_file
 
 
 mcp = FastMCP("CodeRefine")
 
 
 @mcp.tool
-def vulnerability_analysis() -> None:
-    """TODO: Analyze code for vulnerabilities."""
-    pass
+def vulnerability_analysis(file_path: str) -> dict[str, Any]:
+    """Scan one file with Semgrep and return its security findings."""
+    return scan_file(file_path)
 
 
 @mcp.tool

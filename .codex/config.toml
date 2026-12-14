@@ -1,0 +1,17 @@
+model = "gpt-6-sol"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+
+[agents.vulnerability]
+description = "Analyze a file for security vulnerabilities."
+config_file = "./agents/vulnerability.toml"
+
+[mcp_servers.coderefine]
+command = ".venv/bin/python"
+args = ["server.py"]
+enabled_tools = ["vulnerability_analysis"]
+required = false
