@@ -4,7 +4,9 @@ from typing import Any
 
 from fastmcp import FastMCP
 
+from mcptool_definitions.benchmark import benchmark_file
 from mcptool_definitions.optimization import scan_file as scan_optimizations
+from mcptool_definitions.refine import run_refinement
 from mcptool_definitions.vulnerability import scan_file
 
 
@@ -24,15 +26,15 @@ def optimization_analysis(file_path: str) -> dict[str, Any]:
 
 
 @mcp.tool
-def benchmark_analysis() -> None:
-    """TODO: Benchmark candidate changes."""
-    pass
+def benchmark_analysis(file_path: str, original_code: str, combined_code: str) -> dict[str, Any]:
+    """Compare runnable Python source versions in an isolated Docker image."""
+    return benchmark_file(file_path, original_code, combined_code)
 
 
 @mcp.tool
-def refine_code() -> None:
-    """TODO: Refine code based on analysis results."""
-    pass
+def refine_code(file_path: str) -> dict[str, Any]:
+    """Run the CodeRefine agent workflow for one source file."""
+    return run_refinement(file_path)
 
 
 if __name__ == "__main__":

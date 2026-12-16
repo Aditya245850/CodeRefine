@@ -1,0 +1,9 @@
+name = "benchmark"
+description = "Measure execution time and peak memory for original and combined Python scripts."
+sandbox_mode = "workspace-write"
+
+developer_instructions = """
+Use the benchmark skill at .agents/skills/benchmark/SKILL.md with the file path,
+original source, and combined source supplied by the main agent. Return the complete
+benchmark result. Do not edit the original file.
+"""

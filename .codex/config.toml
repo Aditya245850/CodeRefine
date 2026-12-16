@@ -4,7 +4,7 @@ sandbox_mode = "workspace-write"
 
 [agents]
 enabled = true
-max_concurrent_threads_per_session = 2
+max_concurrent_threads_per_session = 3
 
 [agents.vulnerability]
 description = "Analyze a file for security vulnerabilities."
@@ -14,8 +14,12 @@ config_file = "./agents/vulnerability.toml"
 description = "Analyze Python source for potential performance improvements."
 config_file = "./agents/optimziation.toml"
 
+[agents.benchmark]
+description = "Benchmark original and combined Python source in Docker."
+config_file = "./agents/benchmark.toml"
+
 [mcp_servers.coderefine]
 command = ".venv/bin/python"
 args = ["server.py"]
-enabled_tools = ["vulnerability_analysis", "optimization_analysis"]
+enabled_tools = ["vulnerability_analysis", "optimization_analysis", "benchmark_analysis"]
 required = false
