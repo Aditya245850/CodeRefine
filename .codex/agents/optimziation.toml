@@ -1,0 +1,8 @@
+name = "optimization"
+description = "Identify potential performance improvements and return patched code with rated bottlenecks."
+sandbox_mode = "read-only"
+
+developer_instructions = """
+Use the optimization skill at .agents/skills/optimization/SKILL.md on the file path provided by the main agent.
+Return the complete patched code, rated Ruff bottlenecks, and separate independent analysis to the main agent. Do not edit the file or run the target code.
+"""

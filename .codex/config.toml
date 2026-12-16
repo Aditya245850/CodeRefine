@@ -10,8 +10,12 @@ max_concurrent_threads_per_session = 2
 description = "Analyze a file for security vulnerabilities."
 config_file = "./agents/vulnerability.toml"
 
+[agents.optimization]
+description = "Analyze Python source for potential performance improvements."
+config_file = "./agents/optimziation.toml"
+
 [mcp_servers.coderefine]
 command = ".venv/bin/python"
 args = ["server.py"]
-enabled_tools = ["vulnerability_analysis"]
+enabled_tools = ["vulnerability_analysis", "optimization_analysis"]
 required = false

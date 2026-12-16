@@ -4,6 +4,7 @@ from typing import Any
 
 from fastmcp import FastMCP
 
+from mcptool_definitions.optimization import scan_file as scan_optimizations
 from mcptool_definitions.vulnerability import scan_file
 
 
@@ -17,9 +18,9 @@ def vulnerability_analysis(file_path: str) -> dict[str, Any]:
 
 
 @mcp.tool
-def optimization_analysis() -> None:
-    """TODO: Analyze code for optimization opportunities."""
-    pass
+def optimization_analysis(file_path: str) -> dict[str, Any]:
+    """Find potential optimizations in one Python file without running it."""
+    return scan_optimizations(file_path)
 
 
 @mcp.tool

@@ -2,17 +2,17 @@
 
 ## Project Structure & Module Organization
 
-`server.py` is the FastMCP entry point. It registers `refine_code`, `vulnerability_analysis`, `optimization_analysis`, and `benchmark_analysis`; only `vulnerability_analysis` is implemented. `mcptool_definitions/vulnerability.py` runs Semgrep separately from tool registration. `.codex/agents/` contains `vulnerability.toml` and placeholder agent files (`optimziation.toml` and `benchmark.toml`). The spelling `optimziation.toml` is the current filename. `.agents/skills/vulnerability/SKILL.md` defines the vulnerability workflow; the optimization and benchmark skills are placeholders. Keep future analysis logic separate from tool registration, and add tests under `tests/` when behavior is implemented.
+`server.py` is the FastMCP entry point. It registers `refine_code`, `vulnerability_analysis`, `optimization_analysis`, and `benchmark_analysis`; the vulnerability and optimization analysis tools are implemented. `mcptool_definitions/vulnerability.py` runs Semgrep, while `mcptool_definitions/optimization.py` runs Ruff on Python source without executing the target code. `.codex/agents/` contains the vulnerability and optimization configurations plus the placeholder `benchmark.toml`. The spelling `optimziation.toml` is the current filename. `.agents/skills/` defines the vulnerability and optimization workflows; the benchmark skill is a placeholder. Keep analysis logic separate from tool registration, and add tests under `tests/` when behavior is implemented.
 
 ## Main Agent Workflow
 
-The main agent receives a file path from the `refine_code` MCP tool, spawns the vulnerability and optimization agents, and passes that path to each agent. The vulnerability agent calls `vulnerability_analysis` and returns matching `severities` and `proposed_changes` dictionaries keyed by finding identifier. The optimization agent returns proposed changes with each potential optimization and its bang for buck.
+The main agent receives a file path from the `refine_code` MCP tool, spawns the vulnerability and optimization agents, and passes that path to each agent. The vulnerability agent calls `vulnerability_analysis`, uses the findings to construct a patched copy of the complete source file, and returns `file_path`, `patched_code`, and matching `severities` and `proposed_changes` dictionaries keyed by finding identifier. It does not edit the original file. The optimization agent calls `optimization_analysis` and returns `file_path`, `patched_code`, a `bottlenecks` dictionary for Ruff findings, and a separate `independent_analysis` dictionary for source-review findings. Both dictionaries include proposed changes and qualitative bang for buck. It does not edit or execute the original file.
 
 After receiving results from both agents, the main agent passes the file path and both agents' outputs to the benchmark agent. The benchmark agent applies and measures each candidate change, then returns the change with its resulting security level and measured performance gain. The main agent sends these results through `refine_code` to the system that invoked CodeRefine.
 
 ## Build, Test, and Development Commands
 
-Install dependencies with `.venv/bin/python -m pip install -r requirements.txt` after creating a virtual environment. Run `.venv/bin/python server.py` from the repository root to start the MCP server over stdio. Run `python3 -m py_compile server.py mcptool_definitions/vulnerability.py` for syntax checks.
+Install Python dependencies with `.venv/bin/python -m pip install -r requirements.txt` after creating a virtual environment. Run `.venv/bin/python server.py` from the repository root to start the MCP server over stdio. Run `python3 -m py_compile server.py mcptool_definitions/vulnerability.py mcptool_definitions/optimization.py` for syntax checks.
 
 ## Coding Style & Naming Conventions
 
@@ -20,7 +20,7 @@ Use four-space indentation and `snake_case` for Python functions and modules. Ke
 
 ## Testing Guidelines
 
-There are no tests or coverage thresholds yet. When adding tests, use `tests/test_<module>.py` with `test_<behavior>` cases. Use synthetic safe and vulnerable inputs for security rules. Record benchmark commands, inputs, and baseline results for performance claims.
+There are no tests or coverage thresholds yet. When adding tests, use `tests/test_<module>.py` with `test_<behavior>` cases. Use synthetic safe and vulnerable inputs for security rules and synthetic source for optimization rules. Record benchmark commands, inputs, and baseline results for performance claims.
 
 ## Commit & Pull Request Guidelines
 

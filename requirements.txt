@@ -1,2 +1,4 @@
+# Activate .venv before starting the server so its semgrep executable is on PATH.
 fastmcp
 semgrep
+ruff
